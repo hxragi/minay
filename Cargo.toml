@@ -1,0 +1,24 @@
+[package]
+name = "minay"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100.1"
+description = "Minimal DoH & TLS-probed hosts updater for OpenWrt"
+license = "MIT"
+
+[dependencies]
+rustls = { version = "0.23.45", default-features = false, features = ["ring", "std", "tls12"] }
+rustls-pki-types = "1.16.0"
+webpki-roots = "1.0.12"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+module_name_repetitions = "allow"
+missing_errors_doc = "allow"
