@@ -38,31 +38,12 @@
           cargo test
         '';
       };
-
-      buildRouterApp = pkgs.writeShellApplication {
-        name = "build-router";
-        runtimeInputs = [
-          rustToolchain
-          pkgs.stdenv.cc
-          aarch64Cc
-        ];
-        text = ''
-          export CC_aarch64_unknown_linux_musl="${aarch64CcBin}"
-          export CARGO_TARGET_AARCH64_UNKNOWN_LINUX_MUSL_LINKER="${aarch64CcBin}"
-          cargo build --release --target aarch64-unknown-linux-musl
-          ls -lh target/aarch64-unknown-linux-musl/release/minay
-        '';
-      };
     in
     {
       apps.${system} = {
         check = {
           type = "app";
           program = "${checkApp}/bin/check";
-        };
-        build-router = {
-          type = "app";
-          program = "${buildRouterApp}/bin/build-router";
         };
       };
 
