@@ -23,6 +23,9 @@ pub const DEFAULT_DOMAINS: &[&str] = &[
     "daily-cloudcode-pa.googleapis.com",
     "generativelanguage.googleapis.com",
     "aisandbox-pa.googleapis.com",
+    "gemini.google.com",
+    "proactivebackend-pa.googleapis.com",
+    "robinfrontend-pa.googleapis.com",
 ];
 
 #[derive(Debug, PartialEq, Eq)]
